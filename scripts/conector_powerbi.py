@@ -1,86 +1,112 @@
-r"""Script conector para Power BI Desktop (Entorno de pruebas db3).
-Ruta: C:/Users/nelca/Desktop/db3/BaseDeDatosNoRelacional/scripts/conector_powerbi.py
+r"""Conector de Power BI Desktop para QuickTrack (Obtener datos > Script de Python).
 
-Permite cargar las tablas del modelo analitico de QuickTrack directamente en Power BI.
-Si existe conexion a MongoDB Atlas, consulta la base de datos en la nube.
-Si no hay conexion o no esta configurada la URI, carga automaticamente los datos
-transformados locales desde 'datos_bi' de este clon o los JSON de 'db3'.
+Cada DataFrame de este script aparece en Power BI como una tabla. Los datos salen de:
+  1. Las colecciones BI de MongoDB Atlas (las publica `etl_quicktrack.py --publicar`), si hay MONGO_URI.
+  2. Si no hay URI o Atlas no responde: los CSV que deja el ETL en datos_bi/.
+
+Los números y fechas se entregan ya tipados. Así se evita el error de la EP3: al importar el CSV
+con configuración regional es-CL, Power BI leía 134152.77 como 13 415 277 y la facturación
+aparecía multiplicada por 100 (962 mill. en vez de 10,9 mill.).
+
+Ubicación del repositorio: variable de entorno QUICKTRACK_REPO, o la carpeta padre de este script
+cuando se ejecuta fuera de Power BI. Dentro de Power BI se puede fijar REPO_POR_DEFECTO.
 """
 import os
-import json
 from pathlib import Path
+
 import pandas as pd
 
-# 1. Configuracion de conexion (puedes pegar tu URI de Atlas entre las comillas si deseas)
-MONGO_URI = os.getenv("MONGO_URI", "")
-MONGO_DB = os.getenv("MONGO_DB", "QuickTrack")
+REPO_POR_DEFECTO = r"C:\Users\nelca\Desktop\db3\BaseDeDatosNoRelacional"
 
-# Buscar .env en la raiz del repo clonado
-BASE_CLON = Path(r"C:\Users\nelca\Desktop\db3\BaseDeDatosNoRelacional")
-ENV_FILE = BASE_CLON / ".env"
-if not MONGO_URI and ENV_FILE.exists():
-    with open(ENV_FILE, "r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line.startswith("MONGO_URI="):
-                MONGO_URI = line.split("=", 1)[1].strip().strip('"').strip("'")
-            elif line.startswith("MONGO_DB="):
-                MONGO_DB = line.split("=", 1)[1].strip().strip('"').strip("'")
+try:
+    REPO = Path(__file__).resolve().parent.parent
+except NameError:  # Power BI ejecuta el script sin __file__
+    REPO = Path(os.getenv("QUICKTRACK_REPO", REPO_POR_DEFECTO))
 
-# Rutas de datos locales dentro de db3
-DIR_CSV = BASE_CLON / "datos_bi"
-DIR_JSON = Path(r"C:\Users\nelca\Desktop\db3")
+TABLAS = [
+    "fact_ordenes_bi",
+    "bridge_seguimiento_historial",
+    "dim_clientes",
+    "dim_rutas",
+    "clientes_cosmos_etl",
+    "rice_atributos",
+    "kpi_mensual",
+    "kpi_zona",
+    "kpi_medio_pago",
+    "kpi_clientes",
+    "kpi_rutas",
+]
+FECHAS = {"fecha_envio", "fecha_registro", "fecha_evento", "primera_orden"}
+TEXTO = {"_id", "ruta_id", "orden_id", "seguimiento_id", "mes", "mes_primera_orden"}
 
-def obtener_datos(coleccion_nombre, csv_nombre, json_nombre):
-    # Intentar conexion a MongoDB Atlas si hay URI configurada
-    if MONGO_URI:
-        try:
-            from pymongo import MongoClient
-            client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=4000)
-            db = client[MONGO_DB]
-            docs = list(db[coleccion_nombre].find({}))
-            if docs:
-                df = pd.DataFrame(docs)
-                if "_id" in df.columns:
-                    df["_id"] = df["_id"].astype(str)
-                return df
-        except Exception as e:
-            print(f"Aviso: No se pudo conectar a MongoDB Atlas ({e}). Cargando datos locales.")
 
-    # Respaldo 1: Leer desde CSV en datos_bi
-    csv_path = DIR_CSV / f"{csv_nombre}.csv"
-    if csv_path.exists():
-        return pd.read_csv(csv_path, encoding="utf-8-sig")
+def leer_env():
+    valores = {}
+    archivo = REPO / ".env"
+    if archivo.exists():
+        for linea in archivo.read_text(encoding="utf-8").splitlines():
+            if "=" in linea and not linea.lstrip().startswith("#"):
+                clave, valor = linea.split("=", 1)
+                valores[clave.strip()] = valor.strip().strip('"').strip("'")
+    return valores
 
-    # Respaldo 2: Leer desde JSON en db3
-    json_path = DIR_JSON / f"QuickTrack.{json_nombre}.json"
-    if json_path.exists():
-        with open(json_path, "r", encoding="utf-8") as jf:
-            data = json.load(jf)
-        df = pd.DataFrame(data)
-        if "_id" in df.columns:
-            df["_id"] = df["_id"].astype(str)
-        return df
 
-    return pd.DataFrame()
+def desde_atlas():
+    env = leer_env()
+    uri = os.getenv("MONGO_URI") or env.get("MONGO_URI", "")
+    if not uri or "USUARIO" in uri:
+        return None
+    try:
+        from pymongo import MongoClient
 
-# Cargar las tablas analiticas (estas variables seran reconocidas como tablas en Power BI)
-fact_ordenes_bi = obtener_datos("fact_ordenes_bi", "fact_ordenes_bi", "fact_ordenes_bi")
-bridge_seguimiento_historial = obtener_datos("bridge_seguimiento_historial", "bridge_seguimiento_historial", "bridge_seguimiento_historial")
-clientes_cosmos_etl = obtener_datos("clientes_cosmos_etl", "clientes_cosmos_etl", "clientes_cosmos_etl")
-rice_atributos = obtener_datos("rice_atributos", "rice_atributos", "rice_atributos")
+        with MongoClient(uri, serverSelectionTimeoutMS=5000) as cliente:
+            db = cliente[os.getenv("MONGO_DB") or env.get("MONGO_DB", "QuickTrack")]
+            tablas = {t: pd.DataFrame(list(db[t].find({}))) for t in TABLAS}
+        if any(df.empty for df in tablas.values()):
+            print("Aviso: faltan colecciones BI en Atlas (ejecutar etl_quicktrack.py --publicar). Se usan los CSV.")
+            return None
+        return tablas
+    except Exception as error:  # sin red, IP no autorizada, etc.
+        print(f"Aviso: Atlas no disponible ({type(error).__name__}). Se usan los CSV de datos_bi.")
+        return None
 
-# Formateo y tipado para Power BI
-if not fact_ordenes_bi.empty:
-    fact_ordenes_bi["_id"] = fact_ordenes_bi["_id"].astype(str)
-    fact_ordenes_bi["total"] = pd.to_numeric(fact_ordenes_bi["total"], errors="coerce")
-    fact_ordenes_bi["fecha_envio"] = pd.to_datetime(fact_ordenes_bi["fecha_envio"], errors="coerce")
 
-if not bridge_seguimiento_historial.empty:
-    bridge_seguimiento_historial["orden_id"] = bridge_seguimiento_historial["orden_id"].astype(str)
+def desde_csv():
+    return {t: pd.read_csv(REPO / "datos_bi" / f"{t}.csv", encoding="utf-8-sig") for t in TABLAS}
 
-print("Datos cargados correctamente en Power BI desde entorno db3:")
-print(f" - fact_ordenes_bi: {len(fact_ordenes_bi)} filas")
-print(f" - bridge_seguimiento_historial: {len(bridge_seguimiento_historial)} filas")
-print(f" - clientes_cosmos_etl: {len(clientes_cosmos_etl)} filas")
-print(f" - rice_atributos: {len(rice_atributos)} filas")
+
+def tipar(df):
+    for col in df.columns:
+        if col in FECHAS:
+            df[col] = pd.to_datetime(df[col], errors="coerce")
+        elif col in TEXTO:
+            df[col] = df[col].astype(str)
+        elif col.startswith("flag_") or col in {"entregado", "cancelado", "abierta", "frecuente", "cliente_activo_cosmos"}:
+            df[col] = df[col].astype(str).str.lower().eq("true")
+        elif df[col].dtype == object:
+            convertido = pd.to_numeric(df[col], errors="coerce")
+            if convertido.notna().sum() == df[col].notna().sum() and df[col].notna().any():
+                df[col] = convertido
+    return df
+
+
+datos = desde_atlas() or desde_csv()
+datos = {nombre: tipar(df) for nombre, df in datos.items()}
+
+# Power BI toma estas variables como tablas
+fact_ordenes_bi = datos["fact_ordenes_bi"]
+bridge_seguimiento_historial = datos["bridge_seguimiento_historial"]
+dim_clientes = datos["dim_clientes"]
+dim_rutas = datos["dim_rutas"]
+clientes_cosmos_etl = datos["clientes_cosmos_etl"]
+rice_atributos = datos["rice_atributos"]
+kpi_mensual = datos["kpi_mensual"]
+kpi_zona = datos["kpi_zona"]
+kpi_medio_pago = datos["kpi_medio_pago"]
+kpi_clientes = datos["kpi_clientes"]
+kpi_rutas = datos["kpi_rutas"]
+
+if __name__ == "__main__":
+    for nombre, df in datos.items():
+        print(f"{nombre}: {len(df)} filas")
+    print(f"Facturación total: {fact_ordenes_bi['total'].sum():,.2f}")

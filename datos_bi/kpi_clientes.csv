@@ -1,0 +1,65 @@
+﻿cliente_id,ordenes,monto_total,ingresos_entregados,monto_cancelado,monto_abierto,ticket_promedio,tasa_entrega,tasa_cancelacion,csat,nombre,pais,frecuente
+4,3,480556.01,179474.96,0.0,301081.05,160185.34,1.0,0.0,1.3333,Gema Pino,Uruguay,True
+39,4,452399.7,25799.36,198622.39,227977.95,113099.92,0.5,0.25,3.75,Dolores Luján Vilalta,Fiji,True
+71,3,372793.1,168699.7,0.0,204093.4,124264.37,1.0,0.0,2.0,Dan Goñi Uribe,Djibouti,True
+58,2,341145.23,152561.69,0.0,188583.54,170572.62,1.0,0.0,4.0,Eric Anglada Abril,Estados Unidos de América,True
+68,4,335966.91,54679.23,88734.89,192552.79,83991.73,0.5,0.25,3.5,Trinidad Orozco Vilalta,Comoras,True
+3,2,326923.53,151939.8,0.0,174983.73,163461.77,1.0,0.0,4.5,Natalio de Pera,Armenia,True
+35,3,310064.84,0.0,0.0,310064.84,103354.95,,0.0,1.6667,Trinidad Cortina-Arribas,Ghana,True
+36,3,287456.24,0.0,0.0,287456.24,95818.75,,0.0,2.6667,Candela Villalba Mármol,Bahamas,True
+79,3,282288.32,117435.34,0.0,164852.98,94096.11,1.0,0.0,4.0,Lucas Toledo,Palau,True
+1,2,279983.54,0.0,0.0,279983.54,139991.77,,0.0,3.5,Jose Angel Canet,Reino Unido de Gran Bretaña e Irlanda del Norte,True
+22,2,273439.82,151690.03,0.0,121749.79,136719.91,1.0,0.0,2.0,Cebrián Pérez Camps,Países Bajos,True
+65,2,273316.33,0.0,197288.08,76028.25,136658.16,0.0,0.5,4.5,Joaquina Caparrós-Salas,Togo,True
+29,2,268403.96,0.0,268403.96,0.0,134201.98,0.0,1.0,3.0,Candelaria Escolano-Águila,Noruega,True
+31,2,258170.52,111841.49,0.0,146329.03,129085.26,1.0,0.0,3.0,Úrsula Lozano Larrañaga,Camboya,True
+27,2,243626.58,182075.53,0.0,61551.05,121813.29,1.0,0.0,3.0,Adora Moya Nogueira,República de Corea,True
+91,2,237960.51,106409.91,0.0,131550.6,118980.26,1.0,0.0,2.0,Olegario Teófilo Maestre Pera,España,True
+16,2,218763.77,142059.52,0.0,76704.25,109381.88,1.0,0.0,2.5,Perla Chus Ferrándiz Santamaria,El Salvador,True
+90,2,207082.05,55358.79,151723.26,0.0,103541.02,0.5,0.5,4.0,Leandro Barco Puerta,Tonga,True
+8,2,201747.04,0.0,136300.86,65446.18,100873.52,0.0,0.5,2.5,Josep Ruy Rueda Blanco,Bahamas,True
+11,1,197977.37,197977.37,0.0,0.0,197977.37,1.0,0.0,4.0,Rubén Gisbert Montesinos,Uruguay,False
+66,1,190572.76,0.0,0.0,190572.76,190572.76,,0.0,5.0,Tania del Borrás,Burundi,False
+55,1,190106.46,0.0,0.0,190106.46,190106.46,,0.0,2.0,Flor Olivé Roda,Antigua y Barbuda,False
+69,2,189657.84,0.0,177441.7,12216.14,94828.92,0.0,0.5,2.5,Ismael Solís Parejo,Tailandia,True
+88,2,189542.47,0.0,0.0,189542.47,94771.24,,0.0,2.5,Fidela Eulalia Villa Catalá,Cabo Verde,True
+48,2,187776.86,44600.71,0.0,143176.15,93888.43,1.0,0.0,4.5,Clara Vallejo Batlle,Burkina Faso,True
+34,1,185698.33,0.0,185698.33,0.0,185698.33,0.0,1.0,1.0,Aitor Giralt,Suiza,False
+40,1,176107.92,176107.92,0.0,0.0,176107.92,1.0,0.0,3.0,Aureliano Manrique Ariño,Bhután,False
+20,1,172305.02,0.0,172305.02,0.0,172305.02,0.0,1.0,4.0,Kike Ayllón Carpio,Angola,False
+86,1,170785.29,0.0,0.0,170785.29,170785.29,,0.0,4.0,Jafet Ortuño-Rey,Brasil,False
+49,1,165947.93,0.0,0.0,165947.93,165947.93,,0.0,2.0,Chus Pavón Prada,Congo,False
+73,1,165509.2,165509.2,0.0,0.0,165509.2,1.0,0.0,4.0,Genoveva Casanovas Cuevas,Botswana,False
+50,2,155474.74,0.0,83084.24,72390.5,77737.37,0.0,0.5,2.5,Valentín Real,Seychelles,True
+59,3,152907.39,81640.21,48689.63,22577.55,50969.13,0.5,0.3333,4.0,Onofre Julián Amores,Suriname,True
+9,1,152201.31,0.0,152201.31,0.0,152201.31,0.0,1.0,2.0,María Ángeles Doménech Fajardo,Pakistán,False
+56,1,151191.2,0.0,0.0,151191.2,151191.2,,0.0,3.0,Asdrubal Checa-Pino,República Árabe Siria,False
+2,1,151058.57,0.0,0.0,151058.57,151058.57,,0.0,5.0,Santiago Ribera Cabello,Tonga,False
+61,1,147296.41,147296.41,0.0,0.0,147296.41,1.0,0.0,4.0,Candelaria Isern Salvà,Seychelles,False
+13,2,147240.76,147240.76,0.0,0.0,73620.38,1.0,0.0,3.5,Natividad Salgado Asenjo,Croacia,True
+98,2,146438.0,0.0,0.0,146438.0,73219.0,,0.0,3.0,Paco Peña Sotelo,Italia,True
+63,1,140914.68,0.0,140914.68,0.0,140914.68,0.0,1.0,4.0,Verónica del Armas,Gabón,False
+99,1,134152.77,0.0,134152.77,0.0,134152.77,0.0,1.0,1.0,Carlota Bejarano Escudero,República Dominicana,False
+87,1,113992.02,0.0,0.0,113992.02,113992.02,,0.0,1.0,Begoña Querol Company,Chipre,False
+94,1,110591.61,0.0,0.0,110591.61,110591.61,,0.0,1.0,Custodia Matas Calleja,Samoa,False
+18,1,109499.89,0.0,0.0,109499.89,109499.89,,0.0,5.0,Nereida Teresita Simó Palacios,Italia,False
+92,1,107672.42,0.0,107672.42,0.0,107672.42,0.0,1.0,5.0,Paloma Ros,Suecia,False
+77,1,106763.04,0.0,0.0,106763.04,106763.04,,0.0,1.0,Rebeca Perez Abellán,República Checa,False
+67,1,104968.45,0.0,0.0,104968.45,104968.45,,0.0,4.0,Vanesa Enríquez Viana,Jordania,False
+76,1,102167.59,0.0,102167.59,0.0,102167.59,0.0,1.0,1.0,Manu Colomer Bartolomé,Emiratos Árabes Unidos,False
+81,1,85185.59,0.0,85185.59,0.0,85185.59,0.0,1.0,3.0,Eustaquio Renato Franch Sainz,República Democrática del Congo,False
+95,1,80112.24,0.0,80112.24,0.0,80112.24,0.0,1.0,4.0,Ruperta Barranco Buendía,Ucrania,False
+75,1,75995.81,75995.81,0.0,0.0,75995.81,1.0,0.0,2.0,Guiomar Cánovas Guerrero,Haití,False
+25,1,75163.6,0.0,0.0,75163.6,75163.6,,0.0,1.0,Genoveva Pujadas Alfonso,Israel,False
+19,1,70713.5,0.0,70713.5,0.0,70713.5,0.0,1.0,2.0,Mohamed Sarabia Cabo,República Democrática del Congo,False
+42,1,66970.39,66970.39,0.0,0.0,66970.39,1.0,0.0,4.0,Diego Alberto,Nueva Zelandia,False
+74,1,60115.39,0.0,0.0,60115.39,60115.39,,0.0,5.0,Eli de Arnal,Vietman,False
+72,1,55832.56,55832.56,0.0,0.0,55832.56,1.0,0.0,3.0,Santiago Benavent Suarez,Honduras,False
+38,1,55105.86,55105.86,0.0,0.0,55105.86,1.0,0.0,4.0,Edelmiro del Barranco,Alemania,False
+96,1,46057.64,0.0,46057.64,0.0,46057.64,0.0,1.0,4.0,Balduino Arroyo Ferrán,Países Bajos,False
+10,1,41628.63,41628.63,0.0,0.0,41628.63,1.0,0.0,1.0,Malena Berenguer,Saint Kitts y Nevis,False
+47,1,40899.26,40899.26,0.0,0.0,40899.26,1.0,0.0,3.0,Francisco Blanco Menendez,Filipinas,False
+21,1,38707.91,0.0,0.0,38707.91,38707.91,,0.0,3.0,Plácido Agustín,Antigua y Barbuda,False
+89,1,33970.79,0.0,0.0,33970.79,33970.79,,0.0,5.0,Iris Medina Lozano,Kuwait,False
+7,1,26076.37,0.0,26076.37,0.0,26076.37,0.0,1.0,2.0,Antonia Oliva Bertrán,Ghana,False
+43,1,18470.88,0.0,18470.88,0.0,18470.88,0.0,1.0,5.0,Jesusa Ruiz Castell,Somalia,False

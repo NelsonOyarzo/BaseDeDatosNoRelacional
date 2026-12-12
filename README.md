@@ -1,6 +1,32 @@
 # QuickTrack: análisis logístico con MongoDB Atlas
 
-Evaluación Parcial 2 de **Base de Datos No Relacionales (BDY0101)**, Forma B. El proyecto implementa una base de datos NoSQL para QuickTrack, una empresa de logística de entregas express, y desarrolla consultas, operaciones CRUD e integración con una aplicación externa.
+Proyecto de **Base de Datos No Relacionales (BDY0101)**, Forma B: EP2 (base, consultas, CRUD y API), EP3 (modelo analítico) y **Evaluación Final Transversal** (ETL completo, dashboard Power BI, reporte automático de KPI e informe). El proyecto implementa una base de datos NoSQL para QuickTrack, una empresa de logística de entregas express, y lleva sus datos desde MongoDB hasta indicadores para la toma de decisiones.
+
+## Evaluación Final Transversal (EFT)
+
+| Requisito del EFT | Dónde está |
+|---|---|
+| Informe técnico (carta, índice, números de página, 7 apartados) | `informe/Informe_Tecnico_EFT_BDY0101_QuickTrack.pdf` y `.docx` (editable) |
+| Extracción desde MongoDB con consultas y filtros | `scripts/etl_quicktrack.py` (filtros, proyecciones y `$unwind` de control) |
+| ETL y almacenamiento intermedio | `scripts/etl_quicktrack.py` → `datos_bi/` (11 tablas) y, con `--publicar`, colecciones BI en Atlas |
+| Limpieza y transformación (anidamientos, tipos, atributos) | `scripts/etl_quicktrack.py` + `scripts/cargar_modelo_bi.py`; pasos en la sección 4 del informe |
+| Carga en Power BI | `scripts/conector_powerbi.py` (script de Python con datos tipados) |
+| Dashboard (KPI, segmentos, boceto) | `dashboard/QuickTrack_Analytics.pbix`, `dashboard/medidas_dax.md`, `evidencias/eft/boceto_dashboard.png` |
+| Reporte automatizado de KPI | `scripts/reporte_kpi.py` → `informe/reporte_kpi.html`; programación con `scripts/actualizar_bi.bat` / `.sh` |
+| Diagrama de arquitectura | `evidencias/eft/arquitectura_flujo_datos.png` |
+| Línea de tiempo (presentación) | `informe/Linea_de_tiempo_QuickTrack.pdf` |
+
+Regenerar todo (con la URI en `.env`, o `--local` para trabajar sin red):
+
+```
+python scripts\etl_quicktrack.py           # extrae, transforma, carga y genera el reporte de KPI
+python scripts\generar_diagramas_eft.py    # arquitectura, boceto del dashboard y línea de tiempo
+python scripts\generar_informe_eft.py      # informe Word + PDF
+```
+
+**Pendiente del equipo antes de entregar:** completar en el Word los nombres, la sección y los recuadros «A COMPLETAR POR EL EQUIPO» (interpretación, reflexión, conclusiones y justificaciones propias: la pauta no permite redactarlos con IA) y la declaración de uso de IA. Luego, en Word, *Referencias → Actualizar tabla* y exportar a PDF. En Power BI, aplicar el conector y las medidas de `dashboard/medidas_dax.md`: el `.pbix` de la EP3 mostraba la facturación multiplicada por 100 (962 mill. en lugar de $10,9 M) porque la configuración regional es-CL leía el punto decimal como separador de miles.
+
+KPI del período 2022-01 a 2024-06: monto transaccionado $10.939.613, ingresos entregados $2.896.830, ticket promedio $109.396, tasa de entrega 54 %, tasa de cancelación 23 % (zona Centro 47,1 %), CSAT 3,07 / 5, 64 clientes (26 frecuentes).
 
 ## Objetivo del proyecto
 
@@ -32,8 +58,10 @@ BaseDeDatosNoRelacional/
 ├─ interfaz/       interfaz web (aplicación externa) que consume la API
 ├─ postman/        colección y entorno de Postman con las pruebas de la API
 ├─ documentacion/  guías de configuración (archivo .env con la URI de Atlas)
-├─ evidencias/     capturas, tiempos, índices, resultados del CRUD y registros (.log)
-└─ informe/        informe técnico final en PDF
+├─ datos_bi/       tablas del modelo analítico que genera el ETL (hechos, dimensiones y KPI)
+├─ dashboard/      archivo Power BI y guía de medidas DAX
+├─ evidencias/     capturas, tiempos, índices, resultados del CRUD, registros (.log) y figuras del EFT
+└─ informe/        informes técnicos (EP3 y EFT), reporte de KPI y línea de tiempo
 ```
 
 ## Colecciones
@@ -80,6 +108,12 @@ Cada script pide la URI al ejecutarse (no se ve al pegarla). También se puede d
 | `scripts/quicktrack_crud.py` | Módulo con las operaciones CRUD, las lecturas de clientes y rutas y las validaciones. No se ejecuta solo: lo importan el demo y la API |
 | `scripts/demo_crud.py` | Demostración del CRUD (casos de negocio, errores provocados e integridad). Guarda `crud.log` y `crud_resultados.csv` en `evidencias` |
 | `scripts/carga_quicktrack.py` | Carga inicial de datos. Borra y recrea las colecciones |
+| `scripts/etl_quicktrack.py` | ETL del EFT: extracción con filtros, transformación, validación, carga en `datos_bi/` (y Atlas con `--publicar`) y reporte de KPI. `--local` usa `datos/*.json` |
+| `scripts/reporte_kpi.py` | Reporte automático de KPI con alertas (`informe/reporte_kpi.html`) |
+| `scripts/conector_powerbi.py` | Script de Python para Power BI: entrega las tablas tipadas desde Atlas o desde `datos_bi/` |
+| `scripts/generar_diagramas_eft.py` | Diagrama de arquitectura, boceto del dashboard y línea de tiempo |
+| `scripts/generar_informe_eft.py` | Informe técnico del EFT en Word y PDF |
+| `scripts/actualizar_bi.bat`, `actualizar_bi.sh` | Ejecución programada del ETL (Programador de tareas de Windows o cron) |
 
 ```
 python scripts\diagnostico_atlas.py
@@ -365,7 +399,12 @@ La colección es segura de repetir sobre Atlas: crea órdenes con prefijo `orden
 | 5 | CRUD completo (inserciones, actualizaciones y eliminaciones) con validación | Hecho | |
 | 6 | Integración con una aplicación externa (API REST y pruebas en Postman) | Hecho | |
 | 7 | Control de errores y trazabilidad (CRUD y API) | Hecho | |
-| Entrega | Informe técnico en PDF y enlace al repositorio en AVA | Pendiente | |
+| EFT | ETL completo, reporte automático de KPI, conector Power BI corregido | Hecho | |
+| EFT | Diagrama de arquitectura, boceto del dashboard y línea de tiempo | Hecho | |
+| EFT | Informe técnico (parte técnica) | Hecho | |
+| EFT | Nombres, sección, interpretación, reflexión, conclusiones y declaración de IA | Pendiente | Equipo |
+| EFT | Actualizar el `.pbix` con el conector y las medidas DAX | Pendiente | Equipo |
+| Entrega | Informe y línea de tiempo en PDF en AVA | Pendiente | |
 
 ## Entregables
 

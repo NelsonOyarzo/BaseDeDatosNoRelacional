@@ -1,0 +1,46 @@
+2026-12-12 18:33:54,899 | INFO | === ETL QuickTrack: inicio, fuente datos/*.json (local) ===
+2026-12-12 18:33:54,899 | INFO | Extracción local clientes: 100 documentos
+2026-12-12 18:33:54,900 | INFO | Extracción local ordenes_entrega: 100 documentos
+2026-12-12 18:33:54,901 | INFO | Extracción local rutas: 100 documentos
+2026-12-12 18:33:54,902 | INFO | Extracción local seguimiento: 100 documentos
+2026-12-12 18:33:54,902 | INFO | Extracción local valoraciones: 100 documentos
+2026-12-12 18:33:54,902 | INFO | Control historial (local): {'En preparación': 100, 'Despachado': 100, 'En tránsito': 69, 'Entregado': 33}
+2026-12-12 18:33:54,910 | INFO | Transformación: 100 órdenes en la tabla de hechos
+2026-12-12 18:33:55,237 | INFO | Tabla fact_ordenes_bi: 100 filas, 25 columnas
+2026-12-12 18:33:55,237 | INFO | Tabla bridge_seguimiento_historial: 302 filas, 6 columnas
+2026-12-12 18:33:55,237 | INFO | Tabla clientes_cosmos_etl: 4 filas, 4 columnas
+2026-12-12 18:33:55,239 | INFO | Tabla rice_atributos: 24 filas, 12 columnas
+2026-12-12 18:33:55,239 | INFO | Tabla dim_clientes: 100 filas, 6 columnas
+2026-12-12 18:33:55,239 | INFO | Tabla dim_rutas: 100 filas, 6 columnas
+2026-12-12 18:33:55,242 | INFO | Tabla kpi_mensual: 30 filas, 12 columnas
+2026-12-12 18:33:55,244 | INFO | Tabla kpi_zona: 5 filas, 10 columnas
+2026-12-12 18:33:55,246 | INFO | Tabla kpi_medio_pago: 3 filas, 10 columnas
+2026-12-12 18:33:55,248 | INFO | Tabla kpi_clientes: 64 filas, 13 columnas
+2026-12-12 18:33:55,250 | INFO | Tabla kpi_rutas: 64 filas, 14 columnas
+2026-12-12 18:33:55,251 | INFO | Validaciones OK: desanidado = $unwind de MongoDB, ids únicos, todas con zona, agregados cuadran
+2026-12-12 18:33:55,274 | INFO | Carga: 11 archivos CSV en datos_bi
+2026-12-12 18:33:55,275 | INFO | === ETL terminado en 0.38 s ===
+2026-12-12 18:33:56,692 | INFO | Reporte de KPI generado: informe/reporte_kpi.html
+2026-12-12 18:34:06,589 | INFO | === ETL QuickTrack: inicio, fuente datos/*.json (local) ===
+2026-12-12 18:34:06,589 | INFO | Extracción local clientes: 100 documentos
+2026-12-12 18:34:06,590 | INFO | Extracción local ordenes_entrega: 100 documentos
+2026-12-12 18:34:06,591 | INFO | Extracción local rutas: 100 documentos
+2026-12-12 18:34:06,592 | INFO | Extracción local seguimiento: 100 documentos
+2026-12-12 18:34:06,592 | INFO | Extracción local valoraciones: 100 documentos
+2026-12-12 18:34:06,593 | INFO | Control historial (local): {'En preparación': 100, 'Despachado': 100, 'En tránsito': 69, 'Entregado': 33}
+2026-12-12 18:34:06,599 | INFO | Transformación: 100 órdenes en la tabla de hechos
+2026-12-12 18:34:06,913 | INFO | Tabla fact_ordenes_bi: 100 filas, 25 columnas
+2026-12-12 18:34:06,913 | INFO | Tabla bridge_seguimiento_historial: 302 filas, 6 columnas
+2026-12-12 18:34:06,914 | INFO | Tabla clientes_cosmos_etl: 4 filas, 4 columnas
+2026-12-12 18:34:06,914 | INFO | Tabla rice_atributos: 24 filas, 12 columnas
+2026-12-12 18:34:06,915 | INFO | Tabla dim_clientes: 100 filas, 6 columnas
+2026-12-12 18:34:06,915 | INFO | Tabla dim_rutas: 100 filas, 6 columnas
+2026-12-12 18:34:06,917 | INFO | Tabla kpi_mensual: 30 filas, 12 columnas
+2026-12-12 18:34:06,919 | INFO | Tabla kpi_zona: 5 filas, 10 columnas
+2026-12-12 18:34:06,921 | INFO | Tabla kpi_medio_pago: 3 filas, 10 columnas
+2026-12-12 18:34:06,924 | INFO | Tabla kpi_clientes: 64 filas, 13 columnas
+2026-12-12 18:34:06,926 | INFO | Tabla kpi_rutas: 64 filas, 14 columnas
+2026-12-12 18:34:06,927 | INFO | Validaciones OK: desanidado = conteo de control del historial, ids únicos, todas con zona, agregados cuadran
+2026-12-12 18:34:06,950 | INFO | Carga: 11 archivos CSV en datos_bi
+2026-12-12 18:34:06,950 | INFO | === ETL terminado en 0.36 s ===
+2026-12-12 18:34:08,377 | INFO | Reporte de KPI generado: informe/reporte_kpi.html

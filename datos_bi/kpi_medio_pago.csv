@@ -1,0 +1,4 @@
+﻿medio_pago,ordenes,monto_total,ingresos_entregados,monto_cancelado,monto_abierto,ticket_promedio,tasa_entrega,tasa_cancelacion,csat
+Efectivo,34,3824139.04,1078796.32,721032.02,2024310.7,112474.68,0.6,0.1765,3.0294
+Tarjeta,34,3426449.3,1089567.36,924622.03,1412259.91,100777.92,0.6111,0.2059,3.0588
+Transferencia,32,3689024.38,728466.76,1026363.3,1934194.32,115282.01,0.4118,0.3125,3.125

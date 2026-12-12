@@ -1,0 +1,101 @@
+﻿ruta_id,zona,ciudad_origen,ciudad_destino,distancia_km,tramo
+ruta_1,Poniente,Santiago,Talca,1261.57,Santiago → Talca
+ruta_2,Norte,Concepción,Iquique,1640.14,Concepción → Iquique
+ruta_3,Norte,Santiago,Iquique,1909.22,Santiago → Iquique
+ruta_4,Centro,Temuco,Puerto Montt,1581.31,Temuco → Puerto Montt
+ruta_5,Oriente,Valparaíso,Arica,1945.84,Valparaíso → Arica
+ruta_6,Poniente,Valparaíso,Puerto Montt,1150.71,Valparaíso → Puerto Montt
+ruta_7,Oriente,Antofagasta,Iquique,429.59,Antofagasta → Iquique
+ruta_8,Centro,Valparaíso,Iquique,1056.63,Valparaíso → Iquique
+ruta_9,Oriente,Valparaíso,Arica,233.0,Valparaíso → Arica
+ruta_10,Norte,Valparaíso,La Serena,1729.09,Valparaíso → La Serena
+ruta_11,Oriente,Santiago,La Serena,1810.46,Santiago → La Serena
+ruta_12,Poniente,Santiago,Iquique,1385.76,Santiago → Iquique
+ruta_13,Norte,Temuco,Talca,276.49,Temuco → Talca
+ruta_14,Oriente,Santiago,Puerto Montt,154.82,Santiago → Puerto Montt
+ruta_15,Sur,Temuco,La Serena,1295.17,Temuco → La Serena
+ruta_16,Centro,Temuco,Iquique,208.77,Temuco → Iquique
+ruta_17,Oriente,Concepción,Arica,780.47,Concepción → Arica
+ruta_18,Poniente,Temuco,Arica,1623.16,Temuco → Arica
+ruta_19,Norte,Santiago,Iquique,932.16,Santiago → Iquique
+ruta_20,Centro,Valparaíso,Arica,1236.41,Valparaíso → Arica
+ruta_21,Poniente,Santiago,Iquique,1780.49,Santiago → Iquique
+ruta_22,Oriente,Santiago,Puerto Montt,528.33,Santiago → Puerto Montt
+ruta_23,Oriente,Concepción,La Serena,1379.78,Concepción → La Serena
+ruta_24,Oriente,Antofagasta,Talca,390.6,Antofagasta → Talca
+ruta_25,Poniente,Antofagasta,Iquique,1785.95,Antofagasta → Iquique
+ruta_26,Sur,Concepción,Arica,1083.52,Concepción → Arica
+ruta_27,Poniente,Antofagasta,La Serena,1898.47,Antofagasta → La Serena
+ruta_28,Sur,Concepción,Puerto Montt,1582.21,Concepción → Puerto Montt
+ruta_29,Norte,Antofagasta,Talca,352.13,Antofagasta → Talca
+ruta_30,Oriente,Temuco,Arica,1411.96,Temuco → Arica
+ruta_31,Oriente,Temuco,La Serena,232.16,Temuco → La Serena
+ruta_32,Oriente,Valparaíso,Talca,1035.96,Valparaíso → Talca
+ruta_33,Oriente,Concepción,Talca,818.12,Concepción → Talca
+ruta_34,Centro,Antofagasta,Arica,1613.64,Antofagasta → Arica
+ruta_35,Norte,Temuco,Arica,1277.0,Temuco → Arica
+ruta_36,Poniente,Valparaíso,La Serena,1948.11,Valparaíso → La Serena
+ruta_37,Oriente,Concepción,Iquique,1952.23,Concepción → Iquique
+ruta_38,Oriente,Temuco,Arica,461.85,Temuco → Arica
+ruta_39,Centro,Antofagasta,Arica,1995.41,Antofagasta → Arica
+ruta_40,Poniente,Temuco,Iquique,478.68,Temuco → Iquique
+ruta_41,Oriente,Temuco,La Serena,741.13,Temuco → La Serena
+ruta_42,Poniente,Valparaíso,Puerto Montt,659.98,Valparaíso → Puerto Montt
+ruta_43,Centro,Temuco,Iquique,1924.79,Temuco → Iquique
+ruta_44,Norte,Valparaíso,Arica,1456.33,Valparaíso → Arica
+ruta_45,Norte,Antofagasta,Puerto Montt,1215.62,Antofagasta → Puerto Montt
+ruta_46,Poniente,Temuco,Puerto Montt,1823.4,Temuco → Puerto Montt
+ruta_47,Oriente,Temuco,Iquique,1963.06,Temuco → Iquique
+ruta_48,Sur,Concepción,Iquique,1156.16,Concepción → Iquique
+ruta_49,Oriente,Santiago,Iquique,1635.23,Santiago → Iquique
+ruta_50,Poniente,Valparaíso,Talca,1580.96,Valparaíso → Talca
+ruta_51,Centro,Antofagasta,Puerto Montt,1347.01,Antofagasta → Puerto Montt
+ruta_52,Oriente,Santiago,La Serena,1902.15,Santiago → La Serena
+ruta_53,Poniente,Valparaíso,Talca,1079.8,Valparaíso → Talca
+ruta_54,Centro,Antofagasta,La Serena,1541.02,Antofagasta → La Serena
+ruta_55,Poniente,Temuco,La Serena,736.08,Temuco → La Serena
+ruta_56,Sur,Temuco,Iquique,276.97,Temuco → Iquique
+ruta_57,Norte,Santiago,Puerto Montt,477.21,Santiago → Puerto Montt
+ruta_58,Norte,Antofagasta,Talca,338.26,Antofagasta → Talca
+ruta_59,Norte,Valparaíso,Iquique,850.7,Valparaíso → Iquique
+ruta_60,Norte,Valparaíso,Arica,113.73,Valparaíso → Arica
+ruta_61,Oriente,Antofagasta,La Serena,1244.89,Antofagasta → La Serena
+ruta_62,Sur,Valparaíso,Arica,185.34,Valparaíso → Arica
+ruta_63,Poniente,Santiago,Puerto Montt,1271.97,Santiago → Puerto Montt
+ruta_64,Norte,Temuco,Puerto Montt,332.64,Temuco → Puerto Montt
+ruta_65,Sur,Antofagasta,Arica,1328.17,Antofagasta → Arica
+ruta_66,Oriente,Concepción,La Serena,1322.65,Concepción → La Serena
+ruta_67,Oriente,Antofagasta,Puerto Montt,928.74,Antofagasta → Puerto Montt
+ruta_68,Poniente,Santiago,La Serena,1200.6,Santiago → La Serena
+ruta_69,Oriente,Valparaíso,Puerto Montt,605.66,Valparaíso → Puerto Montt
+ruta_70,Norte,Valparaíso,Iquique,1526.37,Valparaíso → Iquique
+ruta_71,Norte,Valparaíso,Puerto Montt,759.09,Valparaíso → Puerto Montt
+ruta_72,Oriente,Santiago,La Serena,257.4,Santiago → La Serena
+ruta_73,Norte,Santiago,Talca,195.63,Santiago → Talca
+ruta_74,Centro,Temuco,La Serena,1595.88,Temuco → La Serena
+ruta_75,Oriente,Temuco,Talca,1022.6,Temuco → Talca
+ruta_76,Norte,Santiago,Puerto Montt,828.97,Santiago → Puerto Montt
+ruta_77,Sur,Temuco,Iquique,964.31,Temuco → Iquique
+ruta_78,Centro,Temuco,Arica,1622.97,Temuco → Arica
+ruta_79,Oriente,Temuco,Arica,1559.9,Temuco → Arica
+ruta_80,Oriente,Santiago,Talca,855.37,Santiago → Talca
+ruta_81,Oriente,Antofagasta,Iquique,1893.66,Antofagasta → Iquique
+ruta_82,Oriente,Concepción,Puerto Montt,628.5,Concepción → Puerto Montt
+ruta_83,Norte,Antofagasta,Talca,1957.55,Antofagasta → Talca
+ruta_84,Norte,Santiago,Talca,947.26,Santiago → Talca
+ruta_85,Sur,Santiago,La Serena,445.06,Santiago → La Serena
+ruta_86,Poniente,Valparaíso,Talca,860.37,Valparaíso → Talca
+ruta_87,Oriente,Concepción,Talca,664.18,Concepción → Talca
+ruta_88,Oriente,Santiago,La Serena,444.56,Santiago → La Serena
+ruta_89,Oriente,Santiago,Talca,613.54,Santiago → Talca
+ruta_90,Oriente,Antofagasta,La Serena,664.14,Antofagasta → La Serena
+ruta_91,Norte,Valparaíso,Talca,988.86,Valparaíso → Talca
+ruta_92,Poniente,Antofagasta,Puerto Montt,1390.27,Antofagasta → Puerto Montt
+ruta_93,Centro,Concepción,Puerto Montt,1628.26,Concepción → Puerto Montt
+ruta_94,Norte,Concepción,Iquique,1519.74,Concepción → Iquique
+ruta_95,Sur,Antofagasta,La Serena,1268.51,Antofagasta → La Serena
+ruta_96,Centro,Valparaíso,Iquique,1731.93,Valparaíso → Iquique
+ruta_97,Poniente,Antofagasta,Puerto Montt,1222.95,Antofagasta → Puerto Montt
+ruta_98,Poniente,Valparaíso,Talca,574.55,Valparaíso → Talca
+ruta_99,Poniente,Antofagasta,La Serena,1231.64,Antofagasta → La Serena
+ruta_100,Sur,Concepción,Talca,1928.83,Concepción → Talca

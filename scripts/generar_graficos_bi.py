@@ -8,11 +8,12 @@ import seaborn as sns
 sns.set_theme(style="whitegrid")
 plt.rcParams.update({"font.size": 10, "figure.autolayout": True})
 
-output_dir = Path(r"C:\Users\nelca\Desktop\db3\BaseDeDatosNoRelacional\evidencias\graficos_bi")
+RAIZ = Path(__file__).resolve().parent.parent
+output_dir = RAIZ / "evidencias" / "graficos_bi"
 output_dir.mkdir(parents=True, exist_ok=True)
 
-df_fact = pd.read_csv(r"C:\Users\nelca\Desktop\db3\BaseDeDatosNoRelacional\datos_bi\fact_ordenes_bi.csv")
-df_bridge = pd.read_csv(r"C:\Users\nelca\Desktop\db3\BaseDeDatosNoRelacional\datos_bi\bridge_seguimiento_historial.csv")
+df_fact = pd.read_csv(RAIZ / "datos_bi" / "fact_ordenes_bi.csv")
+df_bridge = pd.read_csv(RAIZ / "datos_bi" / "bridge_seguimiento_historial.csv")
 
 # 1. Gráfico 1: Ingresos y Pérdidas por Zona y Estado
 plt.figure(figsize=(9, 5))

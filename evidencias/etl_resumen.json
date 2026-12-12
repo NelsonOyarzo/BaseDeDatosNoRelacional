@@ -1,0 +1,25 @@
+{
+  "ejecucion": "2026-12-12T21:34:06+00:00",
+  "fuente": "datos/*.json (local)",
+  "duracion_s": 0.36,
+  "documentos_extraidos": {
+    "clientes": 100,
+    "ordenes_entrega": 100,
+    "rutas": 100,
+    "seguimiento": 100,
+    "valoraciones": 100
+  },
+  "tablas_generadas": {
+    "fact_ordenes_bi": 100,
+    "bridge_seguimiento_historial": 302,
+    "clientes_cosmos_etl": 4,
+    "rice_atributos": 24,
+    "dim_clientes": 100,
+    "dim_rutas": 100,
+    "kpi_mensual": 30,
+    "kpi_zona": 5,
+    "kpi_medio_pago": 3,
+    "kpi_clientes": 64,
+    "kpi_rutas": 64
+  }
+}
